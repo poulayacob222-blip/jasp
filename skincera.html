@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASP Skincare & Haircare</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a class="logo" href="home.html">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy
+        </a>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands...">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+            <a href="javascript:void(0)" class="explore-btn" onclick="openPortal()">
+                <i class="fa-solid fa-box-open"></i> Products
+            </a>
+            <div id="darkModeToggle" class="cart-icon" style="margin-right: 10px; cursor: pointer;" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="closeCart()">✖</span>
+        </div>
+        <p class="empty">Your cart is empty.</p>
+        <div class="cart-footer">
+            <p>Total: 0.00 EGP</p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- USER SIDEBAR -->
+    <div id="userSidebar" class="user-sidebar">
+        <div class="user-profile-header">
+            <span class="close-sidebar" onclick="closeUserSidebar()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:24px;">✖</span>
+            <div class="profile-pic-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="userProfileImg" alt="Profile">
+                <label class="upload-overlay" for="profileUpload">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="profileUpload" style="display:none;" accept="image/*">
+            </div>
+            <h2 id="userNameDisplay">User Name</h2>
+            <p id="userEmailDisplay">user@example.com</p>
+        </div>
+        <div class="user-menu">
+            <a href="javascript:void(0)" class="menu-item" onclick="openEditProfile()"><i class="fa-solid fa-user-pen"></i> Edit Profile</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openOrders()"><i class="fa-solid fa-box-open"></i> My Orders</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openWishlist()"><i class="fa-solid fa-heart"></i> Wishlist</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openSecurity()"><i class="fa-solid fa-shield-halved"></i> Security</a>
+            <a href="javascript:void(0)" class="menu-item logout-btn" id="logoutBtnSidebar" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- EXPLORE PORTAL -->
+    <div id="explorePortal" class="explore-overlay">
+        <div class="explore-container">
+            <div class="explore-header">
+                <h2>Explore Products</h2>
+                <span class="close-portal" onclick="closePortal()">✖</span>
+            </div>
+            <div class="explore-grid">
+                <div class="explore-card" onclick="window.location.href='medicine.html'">
+                    <img src="medicine.jpg" alt="Medicines">
+                    <div class="content">
+                        <h3>Medicines</h3>
+                        <p>Prescription & OTC drugs</p>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="window.location.href='skincera.html'">
+                    <img src="skincare.jpg" alt="Skincare">
+                    <div class="content">
+                        <h3>Skincare</h3>
+                        <p>Dermocosmetics & Beauty Solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+    <!-- MAIN -->
+    <main>
+        <div class="bundles">
+            <h2 class="title">Skincare & Haircare</h2>
+            <p class="desc">Discover our premium range of skincare and haircare products.</p>
+        </div>
+
+        <section class="medicine-container">
+            <!-- ══ ALL SKINCARE CARDS WITH WISHLIST ══ -->
+
+            <!-- Eva Niacinamide Serum -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Eva Niacinamide Serum', 'eva.jpg', '215 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="eva.jpg" alt="Eva Niacinamide Serum">
+                <h3>Eva Niacinamide Serum</h3>
+                <p>Brightening Serum</p>
+                <span class="price">215 EGP</span>
+                <button onclick="addToCartDirect('Eva Niacinamide Serum', 'eva.jpg', '215 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Feel Good Seba Pure Cleanser -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Feel Good Seba Pure Cleanser 250ml', 'Feel Good Seba Pure Cleanser.webp', '95 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Feel Good Seba Pure Cleanser.webp" alt="Feel Good Seba Pure Cleanser 250ml">
+                <h3>Feel Good Seba Pure Cleanser 250ml</h3>
+                <p>Gentle Facial Cleanser</p>
+                <span class="price">95 EGP</span>
+                <button onclick="addToCartDirect('Feel Good Seba Pure Cleanser 250ml', 'Feel Good Seba Pure Cleanser.webp', '95 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Feel Good Seba Pure Body Spray -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Feel Good Seba Pure Body Spray 120ml', 'Feel Good Seba Pure Body Spray.webp', '160 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Feel Good Seba Pure Body Spray.webp" alt="Feel Good Seba Pure Body Spray 120ml">
+                <h3>Feel Good Seba Pure Body Spray 120ml</h3>
+                <p>Refreshing Body Spray</p>
+                <span class="price">160 EGP</span>
+                <button onclick="addToCartDirect('Feel Good Seba Pure Body Spray 120ml', 'Feel Good Seba Pure Body Spray.webp', '160 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Celimax Retinol -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Celimax Retinol Shot Tightening Booster 15ml', 'Celimax Retinal Shot Tightening Booster.webp', '199 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Celimax Retinal Shot Tightening Booster.webp" alt="Celimax Retinol Shot Tightening Booster 15ml">
+                <h3>Celimax Retinol Shot Tightening Booster 15ml</h3>
+                <p>Anti-Aging Booster</p>
+                <span class="price">199 EGP</span>
+                <button onclick="addToCartDirect('Celimax Retinol Shot Tightening Booster 15ml', 'Celimax Retinal Shot Tightening Booster.webp', '199 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Derma 10 Retinol -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Derma 10 Retinol 1% 3 Vitamins HA', 'Derma 10 retinol 1% + 3 vitamins + HA.webp', '199 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Derma 10 retinol 1% + 3 vitamins + HA.webp" alt="Derma 10 Retinol 1% 3 Vitamins HA">
+                <h3>Derma 10 Retinol 1% · 3 Vitamins - HA</h3>
+                <p>Advanced Retinol Serum</p>
+                <span class="price">199 EGP</span>
+                <button onclick="addToCartDirect('Derma 10 Retinol 1% 3 Vitamins HA', 'Derma 10 retinol 1% + 3 vitamins + HA.webp', '199 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Leylak Moisturizing Gel -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Leylak Moisturizing Gel 300ml', 'Leylak-moisturizing-gel-100ml.webp', '225 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Leylak-moisturizing-gel-100ml.webp" alt="Leylak Moisturizing Gel 300ml">
+                <h3>Leylak Moisturizing Gel 300ml</h3>
+                <p>Hydrating Face Gel</p>
+                <span class="price">225 EGP</span>
+                <button onclick="addToCartDirect('Leylak Moisturizing Gel 300ml', 'Leylak-moisturizing-gel-100ml.webp', '225 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Moist-1 Body Milk -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Moist-1 Body Milk Moisturizer 300ml', 'Moist-1 Body Milk Moisturizes.jpeg', '82 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Moist-1 Body Milk Moisturizes.jpeg" alt="Moist-1 Body Milk Moisturizer 300ml">
+                <h3>Moist-1 Body Milk Moisturizer 300ml</h3>
+                <p>Nourishing Body Milk</p>
+                <span class="price">82 EGP</span>
+                <button onclick="addToCartDirect('Moist-1 Body Milk Moisturizer 300ml', 'Moist-1 Body Milk Moisturizes.jpeg', '82 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Starville Face Mask -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Starville Acne-Prone Skin Face Mask Sheet', 'Starville Acne-Prone Skin Face Mask 1sheet.jpg', '55 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Starville Acne-Prone Skin Face Mask 1sheet.jpg" alt="Starville Acne-Prone Skin Face Mask Sheet">
+                <h3>Starville Acne-Prone Skin Face Mask Sheet</h3>
+                <p>Deep Cleansing Mask</p>
+                <span class="price">55 EGP</span>
+                <button onclick="addToCartDirect('Starville Acne-Prone Skin Face Mask Sheet', 'Starville Acne-Prone Skin Face Mask 1sheet.jpg', '55 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Dermaelle Glycotoner -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Dermaelle Glycotoner Glycolic Acid Toner 300ml', 'Dermaelle Glycotoner Glycolic Acid Toner.webp', '220 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Dermaelle Glycotoner Glycolic Acid Toner.webp" alt="Dermaelle Glycotoner Glycolic Acid Toner 300ml">
+                <h3>Dermaelle Glycotoner Glycolic Acid Toner 300ml</h3>
+                <p>Exfoliating Toner</p>
+                <span class="price">220 EGP</span>
+                <button onclick="addToCartDirect('Dermaelle Glycotoner Glycolic Acid Toner 300ml', 'Dermaelle Glycotoner Glycolic Acid Toner.webp', '220 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Tetra Hydro -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Tetra Hydro Daily Gel Cleanser 200ml', 'Tetra Hydro Daily Gel Cleanser.jpg', '35 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Tetra Hydro Daily Gel Cleanser.jpg" alt="Tetra Hydro Daily Gel Cleanser 200ml">
+                <h3>Tetra Hydro Daily Gel Cleanser 200 ml</h3>
+                <p>Daily Cleansing Gel</p>
+                <span class="price">35 EGP</span>
+                <button onclick="addToCartDirect('Tetra Hydro Daily Gel Cleanser 200ml', 'Tetra Hydro Daily Gel Cleanser.jpg', '35 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Soralone Cica -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Soralone Cica Cream Gel 60ml', 'Soralone Cica Cream Gel 60ml.webp', '205 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Soralone Cica Cream Gel 60ml.webp" alt="Soralone Cica Cream Gel 60ml">
+                <h3>Soralone Cica Cream Gel 60ml</h3>
+                <p>Soothing Cica Gel</p>
+                <span class="price">205 EGP</span>
+                <button onclick="addToCartDirect('Soralone Cica Cream Gel 60ml', 'Soralone Cica Cream Gel 60ml.webp', '205 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Melanthenol -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Melanthenol Gel 40gm', 'Melanthenol gel 40gm.jpg', '62 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Melanthenol gel 40gm.jpg" alt="Melanthenol Gel 40gm">
+                <h3>Melanthenol Gel 40gm</h3>
+                <p>Brightening Gel</p>
+                <span class="price">62 EGP</span>
+                <button onclick="addToCartDirect('Melanthenol Gel 40gm', 'Melanthenol gel 40gm.jpg', '62 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Dermactive Eye -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Dermactive Eye Contour Cream Gel 15ml', 'dermactive-eye-contour-cream-gel-15ml.webp', '206 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="dermactive-eye-contour-cream-gel-15ml.webp" alt="Dermactive Eye Contour Cream Gel 15ml">
+                <h3>Dermactive Eye Contour Cream-Gel 15ml</h3>
+                <p>Eye Area Treatment</p>
+                <span class="price">206 EGP</span>
+                <button onclick="addToCartDirect('Dermactive Eye Contour Cream Gel 15ml', 'dermactive-eye-contour-cream-gel-15ml.webp', '206 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Flourish Salicylic -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Flourish Salicylic Acid 30ml', 'Flourish Salicylic Acid 30ml.webp', '250 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Flourish Salicylic Acid 30ml.webp" alt="Flourish Salicylic Acid 30ml">
+                <h3>Flourish Salicylic Acid 30ml</h3>
+                <p>Acne-Control Serum</p>
+                <span class="price">250 EGP</span>
+                <button onclick="addToCartDirect('Flourish Salicylic Acid 30ml', 'Flourish Salicylic Acid 30ml.webp', '250 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Shine and White Eye -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Shine and White Eye Cream 15gm', 'Shine and white eye cream 15gm.webp', '250 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Shine and white eye cream 15gm.webp" alt="Shine and White Eye Cream 15gm">
+                <h3>Shine and White Eye Cream 15gm</h3>
+                <p>Brightening Eye Cream</p>
+                <span class="price">250 EGP</span>
+                <button onclick="addToCartDirect('Shine and White Eye Cream 15gm', 'Shine and white eye cream 15gm.webp', '250 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Acretin -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Acretin 0.025', 'Acretin 0.025.webp', '36 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Acretin 0.025.webp" alt="Acretin 0.025">
+                <h3>Acretin 0.025</h3>
+                <p>Retinoid Cream</p>
+                <span class="price">36 EGP</span>
+                <button onclick="addToCartDirect('Acretin 0.025', 'Acretin 0.025.webp', '36 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Leaves Hydrating -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Leaves Hydrating Creamy Gel 75ml', 'Leaves Hydrating Creamy Gel 75ml..webp', '125 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Leaves Hydrating Creamy Gel 75ml..webp" alt="Leaves Hydrating Creamy Gel 75ml">
+                <h3>Leaves Hydrating Creamy Gel 75ml</h3>
+                <p>Deep Hydration Gel</p>
+                <span class="price">125 EGP</span>
+                <button onclick="addToCartDirect('Leaves Hydrating Creamy Gel 75ml', 'Leaves Hydrating Creamy Gel 75ml..webp', '125 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Dear Moisturizing -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Dear Moisturizing Cream 200gm', 'Dear Moisturizing Cream 200gm.webp', '145 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Dear Moisturizing Cream 200gm.webp" alt="Dear Moisturizing Cream 200gm">
+                <h3>Dear Moisturizing Cream 200gm</h3>
+                <p>Rich Moisturizing Cream</p>
+                <span class="price">145 EGP</span>
+                <button onclick="addToCartDirect('Dear Moisturizing Cream 200gm', 'Dear Moisturizing Cream 200gm.webp', '145 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Ecobel Hydra -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Ecobel Hydra Gel Moisturizer 150gm', 'Ecobel Hydra Gel Moisturizer 150gm.jpeg', '150 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Ecobel Hydra Gel Moisturizer 150gm.jpeg" alt="Ecobel Hydra Gel Moisturizer 150gm">
+                <h3>Ecobel Hydra Gel Moisturizer 150gm</h3>
+                <p>Lightweight Moisturizer</p>
+                <span class="price">150 EGP</span>
+                <button onclick="addToCartDirect('Ecobel Hydra Gel Moisturizer 150gm', 'Ecobel Hydra Gel Moisturizer 150gm.jpeg', '150 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Oily Skin Offer -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Oily Skin Offer', 'oily skin offer ( Nano Treat Oily cleanser +Derma 10 niacinamide + kolagra sunscreen gel + Dear Gel 60g).jpeg', '550 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="oily skin offer ( Nano Treat Oily cleanser +Derma 10 niacinamide + kolagra sunscreen gel + Dear Gel 60g).jpeg" alt="Oily Skin Offer Nano Treat">
+                <h3>Oily Skin Offer — Nano Treat + Derma 10 Niacinamide</h3>
+                <p>Complete Oily Skin Bundle</p>
+                <span class="price">550 EGP</span>
+                <button onclick="addToCartDirect('Oily Skin Offer — Nano Treat + Derma 10 Niacinamide', 'oily skin offer ( Nano Treat Oily cleanser +Derma 10 niacinamide + kolagra sunscreen gel + Dear Gel 60g).jpeg', '550 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Vacation Sebio-Control Offer -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Vacation Sebio-Control Offer', 'Vacation Sebio Control Offer ( Cleansing Gel 200ml +Moisturizer Gel 60ml ).jpeg', '295 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Vacation Sebio Control Offer ( Cleansing Gel 200ml +Moisturizer Gel 60ml ).jpeg" alt="Vacation Sebio-Control Offer Cleansing Gel 200ml">
+                <h3>Vacation Sebio-Control Offer | Cleansing Gel 200ml</h3>
+                <p>Sebio Control Bundle</p>
+                <span class="price">295 EGP</span>
+                <button onclick="addToCartDirect('Vacation Sebio-Control Offer | Cleansing Gel 200ml', 'Vacation Sebio Control Offer ( Cleansing Gel 200ml +Moisturizer Gel 60ml ).jpeg', '295 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Vacation Acne Cream -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Vacation Sebio-Control Acne Cream 60ml', 'Vacation Sebio-Control Acne Cream 60ml.jpeg', '190 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Vacation Sebio-Control Acne Cream 60ml.jpeg" alt="Vacation Sebio-Control Acne Cream 60ml">
+                <h3>Vacation Sebio-Control Acne Cream 60ml</h3>
+                <p>Acne Control Cream</p>
+                <span class="price">190 EGP</span>
+                <button onclick="addToCartDirect('Vacation Sebio-Control Acne Cream 60ml', 'Vacation Sebio-Control Acne Cream 60ml.jpeg', '190 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Nuvera Cleanser -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Nuvera Sebio-Control Cleanser 200ml', 'Nuvera Sebio-Control Cleanser 200ml.jpg', '80 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Nuvera Sebio-Control Cleanser 200ml.jpg" alt="Nuvera Sebio-Control Cleanser 200ml">
+                <h3>Nuvera Sebio-Control Cleanser 200ml</h3>
+                <p>Oil Control Cleanser</p>
+                <span class="price">80 EGP</span>
+                <button onclick="addToCartDirect('Nuvera Sebio-Control Cleanser 200ml', 'Nuvera Sebio-Control Cleanser 200ml.jpg', '80 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- XQ Moisturizer -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('XQ Moisturizer Cream Gel 50mg', 'XQ Moisturizer Cream Gel 50mg.webp', '80 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="XQ Moisturizer Cream Gel 50mg.webp" alt="XQ Moisturizer Cream Gel 50mg">
+                <h3>XQ Moisturizer Cream Gel 50mg</h3>
+                <p>Light Moisturizing Gel</p>
+                <span class="price">80 EGP</span>
+                <button onclick="addToCartDirect('XQ Moisturizer Cream Gel 50mg', 'XQ Moisturizer Cream Gel 50mg.webp', '80 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- NATAVIS Brightening -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('NATAVIS Brightening Serum 30ml', 'NATAVIS Brightening Serum 30ml.webp', '70 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="NATAVIS Brightening Serum 30ml.webp" alt="NATAVIS Brightening Serum 30ml">
+                <h3>NATAVIS Brightening Serum 30ml</h3>
+                <p>Vitamin C Brightening Serum</p>
+                <span class="price">70 EGP</span>
+                <button onclick="addToCartDirect('NATAVIS Brightening Serum 30ml', 'NATAVIS Brightening Serum 30ml.webp', '70 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Derma 10 Glycolic -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Derma 10 Glycolic Acid 10%', 'images-3.jpg', '199 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="images-3.jpg" alt="Derma 10 Glycolic Acid 10%">
+                <h3>Derma 10 Glycolic Acid 10%</h3>
+                <p>Serum 30ml</p>
+                <span class="price">199 EGP</span>
+                <button onclick="addToCartDirect('Derma 10 Glycolic Acid 10%', 'images-3.jpg', '199 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Capixy Lashes -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Capixy Lashes Treatment', 'capixy-lashes-treatment-serum-10ml.webp', '450 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="capixy-lashes-treatment-serum-10ml.webp" alt="Capixy Lashes Treatment">
+                <h3>Capixy Lashes Treatment</h3>
+                <p>Serum 10ml</p>
+                <span class="price">450 EGP</span>
+                <button onclick="addToCartDirect('Capixy Lashes Treatment', 'capixy-lashes-treatment-serum-10ml.webp', '450 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Twist & Go -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Twist & Go Length Intensive Treatment', 'twist-and-go-length-intensive-treatment-lotion-125ml.jpg', '250 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="twist-and-go-length-intensive-treatment-lotion-125ml.jpg" alt="Twist & Go Length Intensive Treatment">
+                <h3>Twist & Go Length Intensive Treatment</h3>
+                <p>Lotion 125ml</p>
+                <span class="price">250 EGP</span>
+                <button onclick="addToCartDirect('Twist & Go Length Intensive Treatment', 'twist-and-go-length-intensive-treatment-lotion-125ml.jpg', '250 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Capixy Intense -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Capixy Intense', 'capixy hair.webp', '490 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="capixy hair.webp" alt="Capixy Intense">
+                <h3>Capixy Intense</h3>
+                <p>Tonic Spray</p>
+                <span class="price">490 EGP</span>
+                <button onclick="addToCartDirect('Capixy Intense', 'capixy hair.webp', '490 EGP')">ADD TO CART</button>
+            </div>
+
+            <!-- Root to End -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Root to End Leave In Conditioner', 'root to end.webp', '150 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="root to end.webp" alt="Root to End Leave In Conditioner">
+                <h3>Root to End Leave In Conditioner</h3>
+                <p>400ml</p>
+                <span class="price">150 EGP</span>
+                <button onclick="addToCartDirect('Root to End Leave In Conditioner', 'root to end.webp', '150 EGP')">ADD TO CART</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- POPUP -->
+    <div id="detailsBox" class="details-box">
+        <h2 id="medicineName"></h2>
+        <img id="medicineImg" alt="Product Image">
+        <p id="medicineDesc"></p>
+        <h3 id="medicinePrice"></h3>
+        <button class="cart-btn" onclick="addToCart()">Add To Cart</button>
+        <button class="close-btn" onclick="closeDetails()">Close</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <div class="logo" style="color: #fff; margin-bottom: 20px; font-size: 24px; font-weight: 700;">
+                    <i class="fa-solid fa-leaf" style="color: #7b42f6;"></i>
+                    JASP Pharmacy
+                </div>
+                <p>Your trusted partner in health and wellness. We provide high-quality medicines and premium skincare products with a commitment to excellence and care.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="medicine.html">Medicines</a></li>
+                    <li><a href="skincera.html">Skincare</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Online Pharmacy</a></li>
+                    <li><a href="#">Health Consultations</a></li>
+                    <li><a href="#">Dermocosmetics</a></li>
+                    <li><a href="#">Prescription Refill</a></li>
+                    <li><a href="#">Home Delivery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <div class="footer-info">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>123 Health St, Medical City, Egypt</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+20 123 456 7890</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@jasppharmacy.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>24/7 Available Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 JASP Pharmacy. All Rights Reserved. Designed with <i class="fa-solid fa-heart" style="color: #ff4d4d;"></i> for your health.</p>
+        </div>
+    </footer>
+
+    <!-- ORDERS MODAL -->
+    <div id="ordersModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2>My Orders</h2>
+                <span class="close-modal" onclick="closeOrders()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="ordersListContainer">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlistModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-heart" style="color: #ef4444;"></i> My Wishlist</h2>
+                <span class="close-sidebar" onclick="closeWishlist()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="wishlistBody" class="wishlist-container">
+                <p style="text-align:center; color:var(--text-muted); padding: 40px;">Your wishlist is empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY MODAL -->
+    <div id="securityModal" class="orders-modal">
+        <div class="orders-content" style="max-width: 450px;">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Security Settings</h2>
+                <span class="close-sidebar" onclick="closeSecurity()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div class="security-form" style="padding: 10px;">
+                <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Change your account password below.</p>
+                <div class="input-field" style="margin-bottom: 15px; position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="oldPassword" placeholder="Old Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <div class="input-field" style="margin-bottom: 20px; position: relative;">
+                    <i class="fa-solid fa-key" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="newPassword" placeholder="New Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <button class="checkout-btn" style="width: 100%;" onclick="changePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="orders-modal">
+        <div class="orders-content" style="max-width: 450px;">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-user-pen" style="color: var(--primary);"></i> Edit Profile</h2>
+                <span class="close-sidebar" onclick="closeEditProfile()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div class="security-form" style="padding: 10px;">
+                <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Update your personal details below.</p>
+                <div class="input-field" style="margin-bottom: 15px; position: relative;">
+                    <i class="fa-solid fa-user" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="text" id="editProfileName" placeholder="Full Name" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <div class="input-field" style="margin-bottom: 20px; position: relative;">
+                    <i class="fa-solid fa-envelope" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="email" id="editProfileEmail" placeholder="Email Address" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <button class="checkout-btn" style="width: 100%;" onclick="updateProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="javascript:void(0)" class="active" onclick="openPortal()"><i class="fa-solid fa-box-open"></i><span>Explore</span></a>
+        <a href="javascript:void(0)" onclick="openOrders()"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <!-- JS -->
+    <script src="home.js"></script>
+</body>
+</html>

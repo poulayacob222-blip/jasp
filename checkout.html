@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | JASP Pharmacy - Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        /* Premium Background with Animated Blobs */
+        /* Standard Background instead of blobs */
+        body {
+            background-color: #f3f4f6;
+            background: linear-gradient(135deg, #f0f4ff 0%, #fffbfc 100%);
+            position: relative;
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 40px;
+            padding: 0 20px;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass/Premium Card Design */
+        .checkout-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .checkout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .checkout-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 5px;
+            background: linear-gradient(90deg, #0ea5e9, #7b42f6);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .checkout-card:hover::before { opacity: 1; }
+
+        .checkout-card h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .checkout-card h2 i {
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Modern Form Inputs */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 16px;
+            color: #0f172a;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15), inset 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .row-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .row-group { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        /* Interactive Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .payment-option:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+        }
+
+        .payment-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .payment-option i {
+            font-size: 32px;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option span {
+            font-weight: 600;
+            color: #475569;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* Active state for payment method */
+        .payment-option input:checked + i + span,
+        .payment-option input:checked + i {
+            color: #0ea5e9;
+        }
+        
+        .payment-option input:checked ~ i {
+            color: #0ea5e9;
+            transform: scale(1.1);
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.05);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1);
+        }
+
+        /* Order Summary Tweaks */
+        #orderItems {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        #orderItems::-webkit-scrollbar { width: 6px; }
+        #orderItems::-webkit-scrollbar-track { background: transparent; }
+        #orderItems::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .order-summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info { flex: 1; padding-right: 15px; }
+        .item-info span { font-weight: 700; font-size: 16px; color: #1e293b; }
+        .item-info small { font-weight: 500; font-size: 13px; color: #64748b; display: block; margin-top: 4px; }
+
+        .item-price {
+            font-weight: 800;
+            font-size: 16px;
+            color: #0ea5e9;
+            background: rgba(14, 165, 233, 0.1);
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .summary-total {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .summary-total span:last-child {
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+        }
+
+        /* Premium Button */
+        .place-order-btn {
+            width: 100%;
+            margin-top: 35px;
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            color: white;
+            padding: 20px;
+            border: none;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(123, 66, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .place-order-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(123, 66, 246, 0.4);
+        }
+
+        .place-order-btn:hover::after {
+            left: 100%;
+        }
+        
+        .place-order-btn i { font-size: 22px; }
+
+        /* Success Modal Refined */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 10001;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .success-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .success-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 450px;
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .success-modal.active .success-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .success-content i {
+            font-size: 90px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .success-content h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .success-content p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .back-home-btn {
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(123, 66, 246, 0.3);
+        }
+
+        .back-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(123, 66, 246, 0.4);
+        }
+        
+        /* Dark Mode Adjustments */
+        body.dark-mode { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+        body.dark-mode .checkout-card { background: rgba(30, 41, 59, 0.7); border-color: rgba(255,255,255,0.05); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        body.dark-mode .form-group input, body.dark-mode .form-group textarea { background: #0f172a; color: white; border-color: transparent; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+        body.dark-mode .form-group input:focus, body.dark-mode .form-group textarea:focus { border-color: #0ea5e9; }
+        body.dark-mode .payment-option { background: #1e293b; border-color: rgba(255,255,255,0.05); }
+        body.dark-mode .payment-option span { color: #e2e8f0; }
+        body.dark-mode .payment-option:hover { border-color: #475569; }
+        body.dark-mode .payment-option:has(input:checked) { border-color: #0ea5e9; background: rgba(14, 165, 233, 0.1); }
+        body.dark-mode .item-info span { color: white; }
+        body.dark-mode .summary-total { color: white; border-color: rgba(255,255,255,0.1); }
+        body.dark-mode .form-group label { color: #94a3b8; }
+        body.dark-mode .success-content { background: rgba(30, 41, 59, 0.95); border-color: rgba(255,255,255,0.1); }
+        body.dark-mode .success-content h2 { color: white; }
+        body.dark-mode .order-summary-item { border-color: rgba(255,255,255,0.1); }
+
+        /* Mobile Optimization for Checkout */
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+                padding: 0 15px;
+                gap: 20px;
+            }
+            
+            .checkout-card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .checkout-card h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .order-summary-item {
+                padding: 15px 0;
+            }
+
+            .summary-total {
+                font-size: 20px;
+            }
+
+            .summary-total span:last-child {
+                font-size: 26px;
+            }
+            
+            .place-order-btn {
+                padding: 16px;
+                font-size: 18px;
+            }
+            
+            .checkout-card[style*="sticky"] {
+                position: relative !important;
+                top: 0 !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .row-group {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        /* Location Button Styling */
+        .location-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .detect-location-btn {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .detect-location-btn:hover {
+            background: #0ea5e9;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .detect-location-btn i {
+            font-size: 14px;
+        }
+
+        .detect-location-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER -->
+    <header class="navbar">
+        <a class="logo" href="home.html" style="text-decoration: none;">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy
+        </a>
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div id="darkModeToggle" class="cart-icon" style="margin-right: 10px; cursor: pointer;" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="checkout-container">
+            <!-- CUSTOMER DETAILS -->
+            <div class="checkout-card">
+                <h2><i class="fa-solid fa-user-shield"></i> Customer Details</h2>
+                <form id="checkoutForm">
+                    <div class="row-group">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="e.g. 01234567890" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="location-header">
+                            <label for="address" style="margin-bottom: 0;">Shipping Address</label>
+                            <button type="button" id="detectLocation" class="detect-location-btn">
+                                <i class="fa-solid fa-location-crosshairs"></i> Detect My Location
+                            </button>
+                        </div>
+                        <textarea id="address" placeholder="Enter your complete delivery address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="text-transform: none; font-weight: 400; color: #94a3b8;">(Optional)</span></label>
+                        <input type="email" id="email" placeholder="email@example.com">
+                    </div>
+
+                    <h2 style="margin-top: 45px;"><i class="fa-solid fa-wallet"></i> Payment Method</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span>Cash on Delivery</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="visa">
+                            <i class="fa-brands fa-cc-visa"></i>
+                            <span>Credit Card</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="vodafone">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Vodafone Cash</span>
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="checkout-card" style="align-self: start; position: sticky; top: 100px;">
+                <h2><i class="fa-solid fa-bag-shopping"></i> Order Summary</h2>
+                <div id="orderItems">
+                    <!-- Items will be injected here via checkout.js -->
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="orderTotal">0.00 EGP</span>
+                </div>
+                <button type="submit" form="checkoutForm" class="place-order-btn">
+                    Place Order <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="success-modal">
+        <div class="success-content">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for shopping with JASP Pharmacy. Your order is being processed and will be delivered shortly.</p>
+            <a href="home.html" class="back-home-btn">Continue Shopping</a>
+        </div>
+    </div>
+
+    <script>
+        // Mini script to initialize dark mode properly before checkout.js loads
+        function initDarkMode() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) document.body.classList.add('dark-mode');
+            const toggleBtn = document.getElementById('darkModeToggle');
+            if (toggleBtn) {
+                toggleBtn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            const toggleBtn = document.getElementById('darkModeToggle');
+            if (toggleBtn) {
+                toggleBtn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+        initDarkMode();
+
+        // Location Detection Logic
+        document.getElementById('detectLocation').addEventListener('click', async function() {
+            const btn = this;
+            const addressField = document.getElementById('address');
+            
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser");
+                return;
+            }
+
+            btn.classList.add('loading');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Detecting...';
+
+            navigator.geolocation.getCurrentPosition(async (position) => {
+                const { latitude, longitude } = position.coords;
+                
+                try {
+                    // Using Nominatim (OpenStreetMap) for free reverse geocoding
+                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+                    const data = await response.json();
+                    
+                    if (data && data.display_name) {
+                        addressField.value = data.display_name;
+                        addressField.focus();
+                    } else {
+                        addressField.value = `Lat: ${latitude}, Lon: ${longitude}`;
+                    }
+                } catch (error) {
+                    console.error("Geocoding error:", error);
+                    addressField.value = `Lat: ${latitude}, Lon: ${longitude}`;
+                } finally {
+                    btn.classList.remove('loading');
+                    btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Detect My Location';
+                }
+            }, (error) => {
+                console.error("Geolocation error:", error);
+                alert("Unable to retrieve your location. Please check your browser permissions.");
+                btn.classList.remove('loading');
+                btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i> Detect My Location';
+            });
+        });
+    </script>
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html" class="active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="javascript:void(0)" onclick="openPortal()"><i class="fa-solid fa-box-open"></i><span>Explore</span></a>
+        <a href="javascript:void(0)" onclick="openOrders()"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+    <script src="checkout.js"></script>
+</body>
+</html>

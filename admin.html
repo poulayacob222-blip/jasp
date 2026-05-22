@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASP Admin | Orders Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ADMIN PAGE SPECIFIC STYLES --- */
+        .admin-container { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .order-table-container { background: white; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.05); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #f8fafc; padding: 20px; font-weight: 700; color: var(--text-dark); border-bottom: 2px solid #edf2f7; }
+        td { padding: 20px; border-bottom: 1px solid #edf2f7; color: var(--text-muted); font-size: 15px; }
+        tr:hover { background: #f9fafb; }
+        .status-pill { padding: 6px 12px; border-radius: 50px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .status-pending { background: #fffbeb; color: #b45309; }
+        .status-processing { background: #eff6ff; color: #1e40af; }
+        .status-shipped { background: #fdf4ff; color: #86198f; }
+        .status-completed { background: #f0fdf4; color: #166534; }
+        .status-cancelled { background: #fef2f2; color: #991b1b; }
+        .items-list { font-size: 13px; line-height: 1.4; }
+
+        /* Custom Access Denied Modal */
+        .denied-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+        }
+        .denied-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .denied-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            transform: scale(0.8);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .denied-overlay.active .denied-card {
+            transform: scale(1);
+        }
+        .denied-card i {
+            font-size: 60px;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+        .denied-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .denied-card p {
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .go-back-btn {
+            background: linear-gradient(135deg, #0ea5e9, #7b42f6);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .go-back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(123, 66, 246, 0.3);
+        }
+
+        /* Stats Grid */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 45px rgba(0,0,0,0.08); }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .stat-info h3 { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 2px; }
+        .stat-info p { color: var(--text-muted); font-size: 14px; font-weight: 500; }
+
+        /* Dark Mode Stats */
+        body.dark-mode .stat-card {
+            background: #1e293b;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        body.dark-mode .stat-info h3 { color: white; }
+    </style>
+    <script>
+        /* --- ADMIN PAGE ACCESS CONTROL --- */
+        // Check if user is admin
+        document.addEventListener('DOMContentLoaded', () => {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole !== 'admin') {
+                const modal = document.getElementById('accessDeniedModal');
+                modal.classList.add('active');
+                // Hide page content
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    </script>
+</head>
+<body>
+    <div id="accessDeniedModal" class="denied-overlay">
+        <div class="denied-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h2>Access Denied</h2>
+            <p>Oops! It looks like you don't have the required permissions to access this page.</p>
+            <button class="go-back-btn" onclick="window.location.href='home.html'">Return to Home</button>
+        </div>
+    </div>
+    <header class="navbar">
+        <a class="logo" href="home.html">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy Admin
+        </a>
+        <nav class="nav-links">
+            <a href="home.html">Main Site</a>
+            <a href="#" class="active" id="ordersNav" onclick="showSection('orders')">Orders</a>
+            <a href="#" id="usersNav" onclick="showSection('users')">Users</a>
+            <div id="darkModeToggle" class="cart-icon" style="margin-left: 20px; cursor: pointer; color: var(--primary);" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        <div id="ordersSection">
+            <div class="dashboard-header">
+                <h1 class="title" style="font-size: 32px; text-align: left;">Recent Orders Dashboard</h1>
+                <button class="view-btn" onclick="fetchOrders()"><i class="fa-solid fa-rotate"></i> Refresh Orders</button>
+            </div>
+
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(14, 165, 233, 0.1); color: #0ea5e9;">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingOrders">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedOrders">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">0 EGP</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <!-- Orders will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="usersSection" style="display: none;">
+            <div class="dashboard-header">
+                <h1 class="title" style="font-size: 32px; text-align: left;">Registered Users</h1>
+                <button class="view-btn" onclick="fetchUsers()"><i class="fa-solid fa-rotate"></i> Refresh Users</button>
+            </div>
+
+            <div class="order-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersBody">
+                        <!-- Users will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* --- ADMIN DASHBOARD LOGIC (ORDERS & USERS) --- */
+        const userToken = localStorage.getItem('userToken');
+
+        async function fetchOrders() {
+            const body = document.getElementById('ordersBody');
+            body.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 40px;">Loading orders...</td></tr>';
+            
+            try {
+                // Smart API Detection: Works locally and in production
+                const getApiBaseUrl = () => {
+                    if (window.location.protocol === 'file:') return 'http://localhost:5000';
+                    const hostname = window.location.hostname;
+                    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname.startsWith('192.168.') || hostname.startsWith('10.')) {
+                        return `${window.location.protocol}//${hostname}:5000`;
+                    }
+                    return window.location.origin;
+                };
+                const baseUrl = getApiBaseUrl();
+                const response = await fetch(`${baseUrl}/api/orders`, {
+                    headers: {
+                        'Authorization': `Bearer ${userToken}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (data.orders.length === 0) {
+                        body.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 40px;">No orders found.</td></tr>';
+                        return;
+                    }
+                    
+                    let totalRevenue = 0;
+                    let pendingCount = 0;
+                    let completedCount = 0;
+
+                    body.innerHTML = data.orders.map(order => {
+                        const items = JSON.parse(order.items);
+                        const itemsHtml = items.map(it => `• ${it.name}`).join('<br>');
+                        const date = new Date(order.createdAt).toLocaleDateString('en-GB', {
+                            day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                        });
+                        
+                        // Update stats logic
+                        if (order.status === 'Pending') pendingCount++;
+                        if (order.status === 'Completed') completedCount++;
+                        const price = parseFloat(order.totalPrice.replace(/[^0-9.]/g, '')) || 0;
+                        totalRevenue += price;
+
+                        return `
+                            <tr>
+                                <td style="font-weight: 700; color: var(--primary);">#ORD-${order.id}</td>
+                                <td>
+                                    <strong>${order.customerName}</strong><br>
+                                    <small>${order.customerPhone}</small>
+                                </td>
+                                <td>${order.customerAddress}</td>
+                                <td class="items-list">${itemsHtml}</td>
+                                <td style="font-weight: 700; color: var(--text-dark);">${order.totalPrice}</td>
+                                <td>
+                                    <select onchange="updateStatus(${order.id}, this.value)" class="status-pill status-${order.status.toLowerCase()}" style="border:none; cursor:pointer; outline:none;">
+                                        <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                        <option value="Processing" ${order.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                                        <option value="Shipped" ${order.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                                        <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                        <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                    </select>
+                                </td>
+                                <td>${date}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    // Update UI Stats
+                    document.getElementById('totalOrders').innerText = data.orders.length;
+                    document.getElementById('pendingOrders').innerText = pendingCount;
+                    document.getElementById('completedOrders').innerText = completedCount;
+                    document.getElementById('totalRevenue').innerText = totalRevenue.toLocaleString() + ' EGP';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                body.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 40px; color: red;">Error connecting to backend server.</td></tr>';
+            }
+        }
+
+        async function updateStatus(orderId, newStatus) {
+            try {
+                // Smart API Detection: Works locally and in production
+                const getApiBaseUrl = () => {
+                    if (window.location.protocol === 'file:') return 'http://localhost:5000';
+                    const hostname = window.location.hostname;
+                    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname.startsWith('192.168.') || hostname.startsWith('10.')) {
+                        return `${window.location.protocol}//${hostname}:5000`;
+                    }
+                    return window.location.origin;
+                };
+                const baseUrl = getApiBaseUrl();
+                const response = await fetch(`${baseUrl}/api/orders/${orderId}/status`, {
+                    method: 'PATCH',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                
+                if (response.ok) {
+                    fetchOrders(); // Refresh table
+                } else {
+                    alert('Failed to update status');
+                }
+            } catch (error) {
+                console.error('Update status error:', error);
+            }
+        }
+
+        function showSection(section) {
+            document.getElementById('ordersSection').style.display = section === 'orders' ? 'block' : 'none';
+            document.getElementById('usersSection').style.display = section === 'users' ? 'block' : 'none';
+            document.getElementById('ordersNav').classList.toggle('active', section === 'orders');
+            document.getElementById('usersNav').classList.toggle('active', section === 'users');
+            
+            if (section === 'orders') fetchOrders();
+            if (section === 'users') fetchUsers();
+        }
+
+        async function fetchUsers() {
+            const body = document.getElementById('usersBody');
+            body.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 40px;">Loading users...</td></tr>';
+            
+            try {
+                // Smart API Detection: Works locally and in production
+                const getApiBaseUrl = () => {
+                    if (window.location.protocol === 'file:') return 'http://localhost:5000';
+                    const hostname = window.location.hostname;
+                    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname.startsWith('192.168.') || hostname.startsWith('10.')) {
+                        return `${window.location.protocol}//${hostname}:5000`;
+                    }
+                    return window.location.origin;
+                };
+                const baseUrl = getApiBaseUrl();
+                const response = await fetch(`${baseUrl}/api/auth/users`, {
+                    headers: {
+                        'Authorization': `Bearer ${userToken}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    body.innerHTML = data.users.map(user => {
+                        const date = new Date(user.createdAt).toLocaleDateString('en-GB', {
+                            day: 'numeric', month: 'short', year: 'numeric'
+                        });
+                        return `
+                            <tr>
+                                <td style="font-weight: 700; color: var(--primary);">#USR-${user.id}</td>
+                                <td><strong>${user.name}</strong></td>
+                                <td>${user.email}</td>
+                                <td><span class="status-pill status-processing">${user.role}</span></td>
+                                <td>${date}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Fetch users error:', error);
+                body.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 40px; color: red;">Error connecting to backend server.</td></tr>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchOrders);
+    </script>
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#" class="active" onclick="showSection('orders')"><i class="fa-solid fa-cart-flatbed"></i><span>Orders</span></a>
+        <a href="#" onclick="showSection('users')"><i class="fa-solid fa-users-gear"></i><span>Users</span></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <!-- JS -->
+    <script src="home.js"></script>
+</body>
+</html>

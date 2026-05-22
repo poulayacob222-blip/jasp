@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="JASP Pharmacy - Get in touch with us. We are here to answer your questions.">
+
+    <title>JASP Pharmacy | Contact Us</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a class="logo" href="home.html">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy
+        </a>
+
+        <!-- SEARCH -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands...">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- NAVBAR -->
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="javascript:void(0)" class="explore-btn" onclick="openPortal()">
+                <i class="fa-solid fa-box-open"></i> Products
+            </a>
+
+            <div id="darkModeToggle" class="cart-icon" style="margin-right: 10px; cursor: pointer;" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <!-- CART ICON -->
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="closeCart()">✖</span>
+        </div>
+
+        <p class="empty">Your cart is empty.</p>
+
+        <div class="cart-footer">
+            <p>Total: $0.00</p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+
+    </div>
+
+    <!-- USER SIDEBAR -->
+    <div id="userSidebar" class="user-sidebar">
+        <div class="user-profile-header">
+            <span class="close-sidebar" onclick="closeUserSidebar()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:24px;">✖</span>
+            <div class="profile-pic-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="userProfileImg" alt="Profile">
+                <label class="upload-overlay" for="profileUpload">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="profileUpload" style="display:none;" accept="image/*">
+            </div>
+            <h2 id="userNameDisplay">Simon Adel</h2>
+            <p id="userEmailDisplay">simonadel@gmail.com</p>
+        </div>
+        <div class="user-menu">
+            <a href="javascript:void(0)" class="menu-item" onclick="alert('Profile editing coming soon!')"><i class="fa-solid fa-user-pen"></i> Edit Profile</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openOrders()"><i class="fa-solid fa-box-open"></i> My Orders</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openWishlist()"><i class="fa-solid fa-heart"></i> Wishlist</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openSecurity()"><i class="fa-solid fa-shield-halved"></i> Security</a>
+            <a href="javascript:void(0)" class="menu-item logout-btn" id="logoutBtnSidebar" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- EXPLORE PORTAL -->
+    <div id="explorePortal" class="explore-overlay">
+        <div class="explore-container">
+            <div class="explore-header">
+                <h2>Explore Products</h2>
+                <span class="close-portal" onclick="closePortal()">✖</span>
+            </div>
+            <div class="explore-grid">
+                <div class="explore-card" onclick="window.location.href='medicine.html'">
+                    <img src="medicine.jpg" alt="Medicines">
+                    <div class="content">
+                        <h3>Medicines</h3>
+                        <p>Prescription & OTC drugs</p>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="window.location.href='skincera.html'">
+                    <img src="skincare.jpg" alt="Skincare">
+                    <div class="content">
+                        <h3>Skincare</h3>
+                        <p>Dermocosmetics & Beauty Solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+    <!-- MAIN -->
+    <main class="contact-page">
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <h1 class="title">
+                Contact Us
+            </h1>
+
+            <p class="subtitle">
+                We'd love to hear from you! Reach out for any questions.
+            </p>
+
+        </section>
+
+        <!-- CONTACT CONTENT -->
+        <section class="contact-container">
+            <!-- CONTACT INFO BOX -->
+            <div class="contact-info-section">
+                <h2>Get in Touch</h2>
+                <p>Have questions about your order, our products, or looking for some expert advice? Feel free to drop us a message or call us directly.</p>
+                
+                <div class="contact-details-list">
+                    <div class="contact-detail" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 18px; color: var(--text-dark);">
+                        <i class="fa-solid fa-phone" style="color: var(--primary);"></i>
+                        <span>+20 123 456 7890</span>
+                    </div>
+                    <div class="contact-detail" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 18px; color: var(--text-dark);">
+                        <i class="fa-solid fa-envelope" style="color: var(--primary);"></i>
+                        <span>info@jasppharmacy.com</span>
+                    </div>
+                    <div class="contact-detail" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 18px; color: var(--text-dark);">
+                        <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+                        <span>123 Health St, Medical City, Egypt</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CONTACT FORM BOX -->
+            <form class="contact-form" action="#" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="input-group">
+                    <input type="text" placeholder="Your Name" required>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Your Email" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Subject" required>
+                    <i class="fa-solid fa-tag"></i>
+                </div>
+                <div class="input-group">
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <i class="fa-solid fa-comment-dots"></i>
+                </div>
+                <button type="submit" class="send-btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <div class="logo" style="color: #fff; margin-bottom: 20px; font-size: 24px; font-weight: 700;">
+                    <i class="fa-solid fa-leaf" style="color: #7b42f6;"></i>
+                    JASP Pharmacy
+                </div>
+                <p>Your trusted partner in health and wellness. We provide high-quality medicines and premium skincare products with a commitment to excellence and care.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="medicine.html">Medicines</a></li>
+                    <li><a href="skincera.html">Skincare</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Online Pharmacy</a></li>
+                    <li><a href="#">Health Consultations</a></li>
+                    <li><a href="#">Dermocosmetics</a></li>
+                    <li><a href="#">Prescription Refill</a></li>
+                    <li><a href="#">Home Delivery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <div class="footer-info">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>123 Health St, Medical City, Egypt</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+20 123 456 7890</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@jasppharmacy.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>24/7 Available Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 JASP Pharmacy. All Rights Reserved. Designed with <i class="fa-solid fa-heart" style="color: #ff4d4d;"></i> for your health.</p>
+        </div>
+    </footer>
+
+    <!-- ORDERS MODAL -->
+    <div id="ordersModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2>My Orders</h2>
+                <span class="close-modal" onclick="closeOrders()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="ordersListContainer">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="javascript:void(0)" onclick="openPortal()"><i class="fa-solid fa-box-open"></i><span>Explore</span></a>
+        <a href="javascript:void(0)" onclick="openOrders()"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlistModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-heart" style="color: #ef4444;"></i> My Wishlist</h2>
+                <span class="close-sidebar" onclick="closeWishlist()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="wishlistBody" class="wishlist-container">
+                <p style="text-align:center; color:var(--text-muted); padding: 40px;">Your wishlist is empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY MODAL -->
+    <div id="securityModal" class="orders-modal">
+        <div class="orders-content" style="max-width: 450px;">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Security Settings</h2>
+                <span class="close-sidebar" onclick="closeSecurity()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div class="security-form" style="padding: 10px;">
+                <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Change your account password below.</p>
+                <div class="input-field" style="margin-bottom: 15px; position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="oldPassword" placeholder="Old Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <div class="input-field" style="margin-bottom: 20px; position: relative;">
+                    <i class="fa-solid fa-key" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="newPassword" placeholder="New Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <button class="checkout-btn" style="width: 100%;" onclick="changePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="home.js"></script>
+
+</body>
+
+</html>

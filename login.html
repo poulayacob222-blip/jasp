@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css?v=2">
+    <link rel="stylesheet" href="login.css?v=2">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a class="logo" href="#">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy
+        </a>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html" class="active">Login</a>
+            <a href="contact.html">Contact</a>
+            <a href="javascript:void(0)" class="explore-btn" onclick="openPortal()">
+                <i class="fa-solid fa-box-open"></i> Products
+            </a>
+            <div id="darkModeToggle" class="cart-icon" style="margin-right: 10px; cursor: pointer;" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="closeCart()">✖</span>
+        </div>
+        <p class="empty">Your cart is empty.</p>
+        <div class="cart-footer">
+            <p>Total: $0.00</p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+    <div id="overlayBg" class="overlay" onclick="closeCart()"></div>
+
+    <!-- LOGIN FORM -->
+    <div class="login-wrapper">
+        <div class="container" id="container">
+
+            <!-- SIGN UP -->
+            <div class="form sign-up-container form-container">
+                <form action="#">
+                    <h1>Create Account</h1>
+                    <div class="social-container">
+                        <a href="#" class="social" onclick="simulateSocialLogin('Facebook')"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social" onclick="simulateSocialLogin('Google')"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="social" onclick="simulateSocialLogin('LinkedIn')"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+                    <div class="input-field">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="reg_name" placeholder="Username">
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="reg_email" placeholder="Email">
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="reg_password" placeholder="Password">
+                        <i class="fa-solid fa-eye-slash toggle-password" onclick="togglePasswordVisibility('reg_password', this)"></i>
+                    </div>
+                    <button type="button" id="registerBtn">Sign Up</button>
+                    <p class="mobile-toggle-link">Already have an account? <a href="javascript:void(0)" onclick="document.getElementById('container').classList.remove('right-panel-active')">Sign In</a></p>
+                </form>
+            </div>
+
+            <!-- SIGN IN -->
+            <div class="form sign-in-container form-container">
+                <form action="#">
+                    <h1>Welcome Back</h1>
+                    <div class="social-container">
+                        <a href="#" class="social" onclick="simulateSocialLogin('Facebook')"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social" onclick="simulateSocialLogin('Google')"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="social" onclick="simulateSocialLogin('LinkedIn')"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your account</span>
+                    <div class="input-field">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username_input" placeholder="Email">
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login_password" placeholder="Password">
+                        <i class="fa-solid fa-eye-slash toggle-password" onclick="togglePasswordVisibility('login_password', this)"></i>
+                    </div>
+                    <a href="#">Forgot your password?</a>
+                    <button type="button" id="loginBtn">Sign In</button>
+                    <p class="mobile-toggle-link">Don't have an account? <a href="javascript:void(0)" onclick="document.getElementById('container').classList.add('right-panel-active')">Sign Up</a></p>
+                </form>
+            </div>
+
+            <!-- OVERLAY PANELS -->
+            <div class="overlay-container">
+                <div class="overlay-bg-form">
+                    <div class="overlay-panel overlay-left">
+                        <h1>Welcome Back!</h1>
+                        <p>To keep connected with us please login with your personal info</p>
+                        <img src="s1 (1).png" alt="" style="height: 18rem; width: auto; margin-top: 20px;">
+                        <button class="btn" id="signin">Sign In</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h1>Hello, Friend!</h1>
+                        <p>Enter your personal details and start your journey with us</p>
+                        <img src="s3 (1).png" alt="" style="height: 18rem; width: auto; margin-top: 20px;">
+                        <button class="btn" id="signup">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signup').addEventListener('click', () => document.getElementById('container').classList.add("right-panel-active"));
+        document.getElementById('signin').addEventListener('click', () => document.getElementById('container').classList.remove("right-panel-active"));
+
+        // ==== BACKEND INTEGRATION ====
+        // Smart API Detection: Works locally and in production
+        const getApiBaseUrl = () => {
+            if (window.location.protocol === 'file:') return 'http://localhost:5000';
+            const hostname = window.location.hostname;
+            if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname.startsWith('192.168.') || hostname.startsWith('10.')) {
+                return `${window.location.protocol}//${hostname}:5000`;
+            }
+            return window.location.origin;
+        };
+        const baseUrl = getApiBaseUrl();
+        const API_URL = `${baseUrl}/api/auth`;
+
+        function togglePasswordVisibility(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            } else {
+                input.type = "password";
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            }
+        }
+
+        // ==== CUSTOM TOAST NOTIFICATION ====
+        window.showToast = function(message, type = 'success') {
+            // Remove existing toast if any
+            const existingToast = document.getElementById('custom-toast');
+            if (existingToast) existingToast.remove();
+
+            // Create new toast element
+            const toast = document.createElement('div');
+            toast.id = 'custom-toast';
+            toast.style.position = 'fixed';
+            toast.style.top = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%) translateY(-20px)';
+            toast.style.opacity = '0';
+            toast.style.background = type === 'error' ? 'linear-gradient(135deg, #ef4444, #b91c1c)' : 'linear-gradient(135deg, #0ea5e9, #7b42f6)';
+            toast.style.color = 'white';
+            toast.style.padding = '15px 30px';
+            toast.style.borderRadius = '10px';
+            toast.style.fontWeight = '700';
+            toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+            toast.style.zIndex = '999999';
+            toast.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> &nbsp; ${message}`;
+
+            document.body.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+                toast.style.opacity = '1';
+            }, 10);
+
+            // Animate out and remove after 3 seconds
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        };
+
+        // ==== SOCIAL LOGIN SIMULATION ====
+        window.simulateSocialLogin = function(provider) {
+            showToast(`Authenticating with ${provider}...`, 'success');
+            setTimeout(() => {
+                const randomId = Math.floor(Math.random() * 10000);
+                localStorage.setItem("userName", `${provider} User`);
+                localStorage.setItem("userEmail", `user${randomId}@${provider.toLowerCase()}.com`);
+                localStorage.setItem("userId", randomId);
+                localStorage.setItem("userProfilePic", "");
+                localStorage.setItem("userToken", "dummy-social-token");
+                showToast(`Successfully logged in via ${provider}!`, 'success');
+                setTimeout(() => window.location.href = "home.html", 1000);
+            }, 800);
+        };
+
+        // 1. Handle Registration (Sign Up)
+        document.getElementById("registerBtn").addEventListener("click", async function (e) {
+            e.preventDefault();
+            let name = document.getElementById("reg_name").value;
+            let email = document.getElementById("reg_email").value;
+            let password = document.getElementById("reg_password").value;
+
+            if (!name || !email || !password) {
+                showToast("Please fill all registration fields", "error");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    showToast("Registration successful! Welcome to JASP Pharmacy.", "success");
+                    localStorage.setItem("userName", data.user.name);
+                    localStorage.setItem("userEmail", data.user.email);
+                    localStorage.setItem("userId", data.user.id);
+                    localStorage.setItem("userProfilePic", data.user.profilePic || "");
+                    localStorage.setItem("userRole", data.user.role || "user");
+                    localStorage.setItem("userToken", data.token);
+                    // Redirect to home page
+                    setTimeout(() => window.location.href = "home.html", 1000);
+                } else {
+                    showToast("Registration Error: " + data.message, "error");
+                }
+            } catch (error) {
+                console.error("Fetch error:", error);
+                showToast("Could not connect to the backend server. Is it running?", "error");
+            }
+        });
+
+        // 2. Handle Login (Sign In)
+        document.getElementById("loginBtn").addEventListener("click", async function (e) {
+            e.preventDefault();
+            let email = document.getElementById("username_input").value;
+            let password = document.getElementById("login_password").value;
+
+            if (!email || !password) {
+                showToast("Please enter both email and password", "error");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    showToast("Welcome back, " + data.user.name + "!", "success");
+                    localStorage.setItem("userName", data.user.name);
+                    localStorage.setItem("userEmail", data.user.email);
+                    localStorage.setItem("userId", data.user.id);
+                    localStorage.setItem("userProfilePic", data.user.profilePic || "");
+                    localStorage.setItem("userRole", data.user.role || "user");
+                    localStorage.setItem("userToken", data.token);
+                    // Redirect to home page
+                    setTimeout(() => window.location.href = "home.html", 1000);
+                } else {
+                    showToast("Login Error: " + data.message, "error");
+                }
+            } catch (error) {
+                console.error("Fetch error:", error);
+                showToast("Could not connect to the backend server. Is it running?", "error");
+            }
+        });
+    </script>
+    <script src="home.js"></script>
+
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="javascript:void(0)" onclick="openPortal()"><i class="fa-solid fa-box-open"></i><span>Explore</span></a>
+        <a href="javascript:void(0)" onclick="openOrders()"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="login.html" class="active"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+</body>
+
+</html>

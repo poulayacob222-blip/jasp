@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASP Medicines</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="home.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a class="logo" href="home.html">
+            <i class="fa-solid fa-leaf"></i>
+            JASP Pharmacy
+        </a>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands...">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+            <a href="javascript:void(0)" class="explore-btn" onclick="openPortal()">
+                <i class="fa-solid fa-box-open"></i> Products
+            </a>
+            <div id="darkModeToggle" class="cart-icon" style="margin-right: 10px; cursor: pointer;" onclick="toggleDarkMode()">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" onclick="closeCart()">✖</span>
+        </div>
+        <p class="empty">Your cart is empty.</p>
+        <div class="cart-footer">
+            <p>Total: 0.00 EGP</p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- USER SIDEBAR -->
+    <div id="userSidebar" class="user-sidebar">
+        <div class="user-profile-header">
+            <span class="close-sidebar" onclick="closeUserSidebar()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:24px;">✖</span>
+            <div class="profile-pic-container">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" id="userProfileImg" alt="Profile">
+                <label class="upload-overlay" for="profileUpload">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="profileUpload" style="display:none;" accept="image/*">
+            </div>
+            <h2 id="userNameDisplay">User Name</h2>
+            <p id="userEmailDisplay">user@example.com</p>
+        </div>
+        <div class="user-menu">
+            <a href="javascript:void(0)" class="menu-item" onclick="openEditProfile()"><i class="fa-solid fa-user-pen"></i> Edit Profile</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openOrders()"><i class="fa-solid fa-box-open"></i> My Orders</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openWishlist()"><i class="fa-solid fa-heart"></i> Wishlist</a>
+            <a href="javascript:void(0)" class="menu-item" onclick="openSecurity()"><i class="fa-solid fa-shield-halved"></i> Security</a>
+            <a href="javascript:void(0)" class="menu-item logout-btn" id="logoutBtnSidebar" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- EXPLORE PORTAL -->
+    <div id="explorePortal" class="explore-overlay">
+        <div class="explore-container">
+            <div class="explore-header">
+                <h2>Explore Products</h2>
+                <span class="close-portal" onclick="closePortal()">✖</span>
+            </div>
+            <div class="explore-grid">
+                <div class="explore-card" onclick="window.location.href='medicine.html'">
+                    <img src="medicine.jpg" alt="Medicines">
+                    <div class="content">
+                        <h3>Medicines</h3>
+                        <p>Prescription & OTC drugs</p>
+                    </div>
+                </div>
+                <div class="explore-card" onclick="window.location.href='skincera.html'">
+                    <img src="skincare.jpg" alt="Skincare">
+                    <div class="content">
+                        <h3>Skincare</h3>
+                        <p>Dermocosmetics & Beauty Solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+    <!-- MAIN -->
+    <main>
+        <div class="bundles">
+            <h2 class="title">Our Medicines</h2>
+            <p class="desc">Trusted medical products for your health and recovery.</p>
+        </div>
+
+        <section class="medicine-container">
+            <!-- ══ ALL MEDICINE CARDS WITH WISHLIST ══ -->
+
+            <!-- Panadol -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Panadol', 'panadol.png', '55 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="panadol.png" alt="Panadol">
+                <h3>Panadol</h3>
+                <p>Pain reliever and fever reducer</p>
+                <span class="price">55 EGP</span>
+                <button onclick="addToCartDirect('Panadol', 'panadol.png', '55 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Augmentin -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Augmentin', 'augmentin.png', '210 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="augmentin.png" alt="Augmentin">
+                <h3>Augmentin</h3>
+                <p>Antibiotic used for infections</p>
+                <span class="price">210 EGP</span>
+                <button onclick="addToCartDirect('Augmentin', 'augmentin.png', '210 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Brufen -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Brufen', 'brufen.jpg', '100 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="brufen.jpg" alt="Brufen">
+                <h3>Brufen</h3>
+                <p>Pain and inflammation relief</p>
+                <span class="price">100 EGP</span>
+                <button onclick="addToCartDirect('Brufen', 'brufen.jpg', '100 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Apixaguard -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Apixaguard', 'Apixaguard.jpg', '315 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Apixaguard.jpg" alt="Apixaguard">
+                <h3>Apixaguard</h3>
+                <p>2.5 Mg 30 Tab</p>
+                <span class="price">315 EGP</span>
+                <button onclick="addToCartDirect('Apixaguard', 'Apixaguard.jpg', '315 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Omega 3 RX -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Omega 3 RX', 'omega 3 RX2.png', '240 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="omega 3 RX2.png" alt="Omega 3 RX">
+                <h3>Omega 3 RX</h3>
+                <p>60 Gummies + Valudal 60 Gummies</p>
+                <span class="price">240 EGP</span>
+                <button onclick="addToCartDirect('Omega 3 RX', 'omega 3 RX2.png', '240 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Pravotin -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Pravotin', 'pravotin.png', '315 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="pravotin.png" alt="Pravotin">
+                <h3>Pravotin</h3>
+                <p>30 Sachets</p>
+                <span class="price">315 EGP</span>
+                <button onclick="addToCartDirect('Pravotin', 'pravotin.png', '315 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Centrum Adult Women -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Centrum Adult Women', 'Centrum Adult Women.jpg', '265 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Centrum Adult Women.jpg" alt="Centrum Adult Women">
+                <h3>Centrum Adult Women</h3>
+                <p>30 Tab</p>
+                <span class="price">265 EGP</span>
+                <button onclick="addToCartDirect('Centrum Adult Women', 'Centrum Adult Women.jpg', '265 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Aldara -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Aldara 5% Cream', 'Aldara 5% Cream.png', '879 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Aldara 5% Cream.png" alt="Aldara 5% Cream">
+                <h3>Aldara 5% Cream</h3>
+                <p>12 Sachets</p>
+                <span class="price">879 EGP</span>
+                <button onclick="addToCartDirect('Aldara 5% Cream 12 Sachets', 'Aldara 5% Cream.png', '879 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Anastrozol -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Anastrozol Sandoz', 'Anastrozol Sandoz.webp', '495 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Anastrozol Sandoz.webp" alt="Anastrozol Sandoz">
+                <h3>Anastrozol Sandoz</h3>
+                <p>1 Mg 30 Tab</p>
+                <span class="price">495 EGP</span>
+                <button onclick="addToCartDirect('Anastrozol Sandoz 1 Mg 30 Tab', 'Anastrozol Sandoz.webp', '495 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Arimidex -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Arimidex', 'Arimidex.webp', '706 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Arimidex.webp" alt="Arimidex">
+                <h3>Arimidex</h3>
+                <p>1 Mg 28 Tab</p>
+                <span class="price">706 EGP</span>
+                <button onclick="addToCartDirect('Arimidex 1 Mg 28 Tab', 'Arimidex.webp', '706 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Aromalock -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Aromalock', 'Aromalock.png', '621 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Aromalock.png" alt="Aromalock">
+                <h3>Aromalock</h3>
+                <p>2.5 Mg 30 Tab</p>
+                <span class="price">621 EGP</span>
+                <button onclick="addToCartDirect('Aromalock 2.5 Mg 30 Tab', 'Aromalock.png', '621 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Aromasin -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Aromasin', 'Aromasin.png', '1,382 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Aromasin.png" alt="Aromasin">
+                <h3>Aromasin</h3>
+                <p>25 Mg 30 Tab</p>
+                <span class="price">1,382 EGP</span>
+                <button onclick="addToCartDirect('Aromasin 25 Mg 30 Tab', 'Aromasin.png', '1382 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Avastin -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Avastin', 'Avastin.jpg', '7,656 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Avastin.jpg" alt="Avastin">
+                <h3>Avastin</h3>
+                <p>100 Mg / 4 Ml</p>
+                <span class="price">7,656 EGP</span>
+                <button onclick="addToCartDirect('Avastin 100 Mg / 4 Ml', 'Avastin.jpg', '7656 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Becalocyt -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Becalocyt', 'Becalocyt.jpg', '432 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Becalocyt.jpg" alt="Becalocyt">
+                <h3>Becalocyt</h3>
+                <p>50 Mg 28 Tab</p>
+                <span class="price">432 EGP</span>
+                <button onclick="addToCartDirect('Becalocyt 50 Mg 28 Tab', 'Becalocyt.jpg', '432 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Disprelone-Od -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Disprelone-Od', 'Disprelone-Od 5 Mg 30 Tab.jpg', '128 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Disprelone-Od 5 Mg 30 Tab.jpg" alt="Disprelone-Od 5 Mg 30 Tab">
+                <h3>Disprelone-Od </h3>
+                <p>5 Mg 30 Tab</p>
+                <span class="price">128 EGP</span>
+                <button onclick="addToCartDirect('Disprelone-Od 5 Mg 30 Tab', 'Disprelone-Od 5 Mg 30 Tab.jpg', '128 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Campto 100 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Campto 100 Mg', 'Campto.png', '1,550 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Campto.png" alt="Campto 100 Mg">
+                <h3>Campto</h3>
+                <p>100 Mg / 5 Ml</p>
+                <span class="price">1,550 EGP</span>
+                <button onclick="addToCartDirect('Campto 100 Mg / 5 Ml', 'Campto.png', '1550 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Campto 300 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Campto 300 Mg', 'campto 300.jpg', '4,290 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="campto 300.jpg" alt="Campto 300 Mg">
+                <h3>Campto</h3>
+                <p>300 Mg / 15 Ml</p>
+                <span class="price">4,290 EGP</span>
+                <button onclick="addToCartDirect('Campto 300 Mg / 15 Ml', 'campto 300.jpg', '4290 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Campto 40 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Campto 40 Mg', 'campto 40.jpg', '650 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="campto 40.jpg" alt="Campto 40 Mg">
+                <h3>Campto</h3>
+                <p>40 Mg / 2 Ml</p>
+                <span class="price">650 EGP</span>
+                <button onclick="addToCartDirect('Campto 40 Mg / 2 Ml', 'campto 40.jpg', '650 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Aggrex -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Aggrex', 'aggrex.webp', '33 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="aggrex.webp" alt="Aggrex">
+                <h3>Aggrex</h3>
+                <p>75 Mg 60 Tab</p>
+                <span class="price">33 EGP</span>
+                <button onclick="addToCartDirect('Aggrex 75 Mg 60 Tab', 'aggrex.webp', '33 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Power Caps -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Power Caps', 'Power Caps 20 Cap.jpg', '130 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Power Caps 20 Cap.jpg" alt="Power Caps 20 Cap">
+                <h3>Power Caps</h3>
+                <p>20 Caps</p>
+                <span class="price">130 EGP</span>
+                <button onclick="addToCartDirect('Power Caps 20 Cap', 'Power Caps 20 Cap.jpg', '130 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Amocebral Plus -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Amocebral Plus', 'amocebral.webp', '36 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="amocebral.webp" alt="Amocebral Plus">
+                <h3>Amocebral Plus</h3>
+                <p>30 Tab</p>
+                <span class="price">36 EGP</span>
+                <button onclick="addToCartDirect('Amocebral Plus 30 Tab', 'amocebral.webp', '36 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Ampofer -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Ampofer I.V', 'ampofer.jpg', '275 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="ampofer.jpg" alt="Ampofer I.V">
+                <h3>Ampofer I.V</h3>
+                <p>5 Amp</p>
+                <span class="price">275 EGP</span>
+                <button onclick="addToCartDirect('Ampofer I.V 5 Amp', 'ampofer.jpg', '275 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Amri K1 -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Amri K1', 'amri k.jpg', '40 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="amri k.jpg" alt="Amri K1">
+                <h3>Amri - K1 - Vitamin K</h3>
+                <p>1 Mg</p>
+                <span class="price">40 EGP</span>
+                <button onclick="addToCartDirect('Amri K1 Vitamin K 1 Mg', 'amri k.jpg', '40 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Andorkaban 10 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Andorkaban 10 Mg', 'andorivaban.jpg', '152 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="andorivaban.jpg" alt="Andorkaban 10 Mg">
+                <h3>Andorkaban</h3>
+                <p>10 Mg 20 Tab</p>
+                <span class="price">152 EGP</span>
+                <button onclick="addToCartDirect('Andorkaban 10 Mg 20 Tab', 'andorivaban.jpg', '152 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Andorkaban 15 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Andorkaban 15 Mg', 'andorivaban 15.jpg', '260 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="andorivaban 15.jpg" alt="Andorkaban 15 Mg">
+                <h3>Andorkaban</h3>
+                <p>15 Mg 20 Tab</p>
+                <span class="price">260 EGP</span>
+                <button onclick="addToCartDirect('Andorkaban 15 Mg 20 Tab', 'andorivaban 15.jpg', '260 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Andorkaban 2.5 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Andorkaban 2.5 Mg', 'andorivaban 2.5.jpg', '64 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="andorivaban 2.5.jpg" alt="Andorkaban 2.5 Mg">
+                <h3>Andorkaban</h3>
+                <p>2.5 Mg 20 Tab</p>
+                <span class="price">64 EGP</span>
+                <button onclick="addToCartDirect('Andorkaban 2.5 Mg 20 Tab', 'andorivaban 2.5.jpg', '64 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Andorkaban 20 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Andorkaban 20 Mg', 'andorivaban 20.jpg', '260 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="andorivaban 20.jpg" alt="Andorkaban 20 Mg">
+                <h3>Andorkaban</h3>
+                <p>20 Mg 20 Tab</p>
+                <span class="price">260 EGP</span>
+                <button onclick="addToCartDirect('Andorkaban 20 Mg 20 Tab', 'andorivaban 20.jpg', '260 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Andavit Iron Plus -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Andavit Iron Plus', 'andavit iron.jpg', '130 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="andavit iron.jpg" alt="Andavit Iron Plus">
+                <h3>Andavit Iron Plus</h3>
+                <p>Syrup</p>
+                <span class="price">130 EGP</span>
+                <button onclick="addToCartDirect('Andavit Iron Plus Syrup', 'andavit iron.jpg', '130 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Angosmooth -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Angosmooth', 'angosmooth.jpg', '108 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="angosmooth.jpg" alt="Angosmooth">
+                <h3>Angosmooth</h3>
+                <p>75 Mg 30 Tab</p>
+                <span class="price">108 EGP</span>
+                <button onclick="addToCartDirect('Angosmooth 75 Mg 30 Tab', 'angosmooth.jpg', '108 EGP')">Add to Cart</button>
+            </div>
+
+            <!-- Apixaguard 2.5 Mg -->
+            <div class="medicine-card">
+                <div class="wishlist-btn" onclick="toggleWishlist('Apixaguard 2.5 Mg', 'Apixaguard.jpg', '316.50 EGP', this)">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <img src="Apixaguard.jpg" alt="Apixaguard 2.5 Mg">
+                <h3>Apixaguard</h3>
+                <p>2.5 Mg 30 Tab</p>
+                <span class="price">316.50 EGP</span>
+                <button onclick="addToCartDirect('Apixaguard 2.5 Mg 30 Tab', 'Apixaguard.jpg', '316.50 EGP')">Add to Cart</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- POPUP -->
+    <div id="detailsBox" class="details-box">
+        <h2 id="medicineName"></h2>
+        <img id="medicineImg" alt="Product Image">
+        <p id="medicineDesc"></p>
+        <h3 id="medicinePrice"></h3>
+        <button class="cart-btn" onclick="addToCart()">Add To Cart</button>
+        <button class="close-btn" onclick="closeDetails()">Close</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <div class="logo" style="color: #fff; margin-bottom: 20px; font-size: 24px; font-weight: 700;">
+                    <i class="fa-solid fa-leaf" style="color: #7b42f6;"></i>
+                    JASP Pharmacy
+                </div>
+                <p>Your trusted partner in health and wellness. We provide high-quality medicines and premium skincare products with a commitment to excellence and care.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="medicine.html">Medicines</a></li>
+                    <li><a href="skincera.html">Skincare</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#">Online Pharmacy</a></li>
+                    <li><a href="#">Health Consultations</a></li>
+                    <li><a href="#">Dermocosmetics</a></li>
+                    <li><a href="#">Prescription Refill</a></li>
+                    <li><a href="#">Home Delivery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <div class="footer-info">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>123 Health St, Medical City, Egypt</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+20 123 456 7890</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>info@jasppharmacy.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>24/7 Available Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 JASP Pharmacy. All Rights Reserved. Designed with <i class="fa-solid fa-heart" style="color: #ff4d4d;"></i> for your health.</p>
+        </div>
+    </footer>
+
+    <!-- ORDERS MODAL -->
+    <div id="ordersModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2>My Orders</h2>
+                <span class="close-modal" onclick="closeOrders()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="ordersListContainer">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlistModal" class="orders-modal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-heart" style="color: #ef4444;"></i> My Wishlist</h2>
+                <span class="close-sidebar" onclick="closeWishlist()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div id="wishlistBody" class="wishlist-container">
+                <p style="text-align:center; color:var(--text-muted); padding: 40px;">Your wishlist is empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECURITY MODAL -->
+    <div id="securityModal" class="orders-modal">
+        <div class="orders-content" style="max-width: 450px;">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Security Settings</h2>
+                <span class="close-sidebar" onclick="closeSecurity()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div class="security-form" style="padding: 10px;">
+                <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Change your account password below.</p>
+                <div class="input-field" style="margin-bottom: 15px; position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="oldPassword" placeholder="Old Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <div class="input-field" style="margin-bottom: 20px; position: relative;">
+                    <i class="fa-solid fa-key" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="password" id="newPassword" placeholder="New Password" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <button class="checkout-btn" style="width: 100%;" onclick="changePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="orders-modal">
+        <div class="orders-content" style="max-width: 450px;">
+            <div class="orders-header">
+                <h2><i class="fa-solid fa-user-pen" style="color: var(--primary);"></i> Edit Profile</h2>
+                <span class="close-sidebar" onclick="closeEditProfile()" style="cursor:pointer; font-size:24px;">✖</span>
+            </div>
+            <div class="security-form" style="padding: 10px;">
+                <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">Update your personal details below.</p>
+                <div class="input-field" style="margin-bottom: 15px; position: relative;">
+                    <i class="fa-solid fa-user" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="text" id="editProfileName" placeholder="Full Name" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <div class="input-field" style="margin-bottom: 20px; position: relative;">
+                    <i class="fa-solid fa-envelope" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary);"></i>
+                    <input type="email" id="editProfileEmail" placeholder="Email Address" style="width:100%; padding:12px 12px 12px 45px; border-radius:10px; border:1px solid #ddd; background: #f8fafc;">
+                </div>
+                <button class="checkout-btn" style="width: 100%;" onclick="updateProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION (MOBILE ONLY) -->
+    <nav class="bottom-nav">
+        <a href="home.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="javascript:void(0)" class="active" onclick="openPortal()"><i class="fa-solid fa-box-open"></i><span>Explore</span></a>
+        <a href="javascript:void(0)" onclick="openOrders()"><i class="fa-solid fa-clipboard-list"></i><span>Orders</span></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    </nav>
+
+    <!-- JS -->
+    <script src="home.js"></script>
+</body>
+</html>
